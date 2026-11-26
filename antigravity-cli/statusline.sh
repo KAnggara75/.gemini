@@ -226,7 +226,7 @@ if [ -n "$NAME_TO_SHOW" ]; then
   else
     CONV_DISPLAY="$NAME_TO_SHOW"
   fi
-  C="${FG_GRAY} ╱ ${FG_BRIGHT_CYAN}💬 ${CONV_DISPLAY}${R}"
+  C="${FG_GRAY} |${FG_BRIGHT_CYAN} 💬 ${CONV_DISPLAY}${R}"
 fi
 
 # ─── VCS / Git Status (Color: Green=Clean, Yellow=Dirty; Dynamic State Icons) ───
@@ -290,7 +290,7 @@ if [ -n "$VCS_BRANCH" ]; then
     VCS_EXTRA="${VCS_EXTRA} *"
   fi
 
-  V="${FG_GRAY} ╱ ${VCS_COLOR}${VCS_SYM} ${VCS_BRANCH}${VCS_EXTRA}${R}"
+  V="${FG_GRAY} | ${VCS_COLOR}${VCS_SYM} ${VCS_BRANCH}${VCS_EXTRA}${R}"
 fi
 
 # ─── Model ───────────────────────────────────────────────────────────────────
@@ -351,7 +351,7 @@ if [ -n "$MODEL" ]; then
     SHORT_MODEL="${base}${eff}"
   fi
 
-  M="${FG_GRAY} ╱ ${FG_BRIGHT_MAGENTA}${SHORT_MODEL}${R}"
+  M="${FG_GRAY} | ${FG_BRIGHT_MAGENTA}${SHORT_MODEL}${R}"
 fi
 
 # ─── 5h Quota Usage & Reset Clock ───────────────────────────────────────────
@@ -370,11 +370,11 @@ if [ -n "$QUOTA_5H" ] && [[ "$QUOTA_5H" =~ ^[0-9]+$ ]]; then
     TARGET_EPOCH=$(( $(date +%s) + QUOTA_RESET_SEC ))
     RESET_TIME=$(date -r "$TARGET_EPOCH" +"%H:%M" 2>/dev/null || true)
     if [ -n "$RESET_TIME" ]; then
-      RESET_STR=" ${FG_GRAY}🕒${RESET_TIME}${R}"
+      RESET_STR="${FG_GRAY} 🕒 ${RESET_TIME}${R}"
     fi
   fi
 
-  QUOTA_BADGE="${FG_GRAY} ╱ ${R}${Q_COLOR}⏳${QUOTA_5H}%${R}${RESET_STR}"
+  QUOTA_BADGE="${Q_COLOR}⏳ ${QUOTA_5H}%${R}${RESET_STR}"
 fi
 
 # ─── Sandbox Badge ───────────────────────────────────────────────────────────
@@ -427,15 +427,53 @@ fi
 DOT="${FG_GRAY} · ${R}"
 
 # ─── Output Layout ───────────────────────────────────────────────────────────
-LINE1="${S}${C}${M}${V}${QUOTA_BADGE}"
-LINE2="${CTX}${DOT}${ART_FMT}${DOT}${SUB_FMT}${DOT}${BG_FMT}${DOT}${SB}"
+LEFT_SIDE="${S}${C}${M}${V}"
+
+RIGHT_SIDE=""
+if [ -n "$QUOTA_BADGE" ]; then
+  RIGHT_SIDE="${QUOTA_BADGE}  ${FG_GRAY}│${R} ${CTX}${DOT}${ART_FMT}${DOT}${SUB_FMT}${DOT}${BG_FMT}${DOT}${SB}"
+else
+  RIGHT_SIDE="${CTX}${DOT}${ART_FMT}${DOT}${SUB_FMT}${DOT}${BG_FMT}${DOT}${SB}"
+fi
+
+calc_pad() {
+  local left="$1" right="$2" cols="$3"
+  python3 -c "
+import sys, re, unicodedata
+def strip_ansi(s):
+    s = s.replace(r'\\033', '\x1b')
+    return re.sub(r'\x1b\[[0-9;]*[a-zA-Z]', '', s)
+
+def char_width(c):
+    if c == '\ufe0f':
+        return 0
+    cp = ord(c)
+    if (0x1F000 <= cp <= 0x1FAFF) or (0x2300 <= cp <= 0x27BF) or (0x2B00 <= cp <= 0x2BFF):
+        return 2
+    if unicodedata.east_asian_width(c) in ('W', 'F'):
+        return 2
+    return 1
+
+def dw(s):
+    plain = strip_ansi(s)
+    return sum(char_width(c) for c in plain)
+
+lw = dw(sys.argv[1])
+rw = dw(sys.argv[2])
+cols = int(sys.argv[3])
+# Berikan margin 1 spasi agar tepi kanan tidak pernah wrap/terpotong oleh batas kolom terminal
+pad = max(2, cols - lw - rw - 1)
+print(pad)
+" "$left" "$right" "$cols" 2>/dev/null || echo "2"
+}
 
 if [ "$COLS" -ge 120 ]; then
-  echo -e "${LINE1}  ${FG_GRAY}│${R}  ${LINE2}"
+  PAD_SPACES=$(calc_pad "$LEFT_SIDE" "$RIGHT_SIDE" "$COLS")
+  printf "%b%*s%b\n\n" "$LEFT_SIDE" "$PAD_SPACES" "" "$RIGHT_SIDE"
 elif [ "$COLS" -ge 80 ]; then
-  echo -e "${FG_GRAY}╭─${R} ${LINE1}"
-  echo -e "${FG_GRAY}╰─${R} ${LINE2}"
+  echo -e "${FG_GRAY}╭─${R} ${LEFT_SIDE}${QUOTA_BADGE:+ ${FG_GRAY}|${R} ${QUOTA_BADGE}}\n\n"
+  echo -e "${FG_GRAY}╰─${R} ${CTX}${DOT}${ART_FMT}${DOT}${SUB_FMT}${DOT}${BG_FMT}${DOT}${SB}\n\n"
 else
-  echo -e "${S}${C}${M}${QUOTA_BADGE}"
-  echo -e "${CTX}"
+  echo -e "${LEFT_SIDE}"
+  echo -e "${CTX}\n\n"
 fi
