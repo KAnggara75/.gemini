@@ -285,3 +285,31 @@ Dokumen ini mencatat keputusan-keputusan arsitektur penting yang diambil dalam p
   3. Memisahkan angka kuantitas commit dan penanda dirty dengan spasi yang jelas (contoh: `⇡ main +17 *` alih-alih `main17*`).
   4. Pewarnaan teks branch: Hijau terang (`FG_BRIGHT_GREEN`) jika bersih/clean, dan Kuning terang (`FG_BRIGHT_YELLOW`) jika terdapat perubahan dirty.
 - **Consequences**: Developer dapat langsung mengetahui status sinkronisasi Git secara instan sekilas pandang dari statusline tanpa perlu menjalankan `git status` secara manual.
+
+
+---
+
+## ADR-023: Layout Split Rata Kiri-Kanan Statusline CLI dengan Kalkulasi Lebar Emoji
+
+- **Status**: Accepted
+- **Date**: 2026-11-26
+- **Source**: Developer request (`git show 8335b9b`)
+- **Context**: Pada lebar terminal lebar (`COLS >= 120`), seluruh metrik statusline sebelumnya dicetak berderet ke kiri, sementara sisi kanan yang berisi emoji full-width (seperti `🛡️`, `⏳`, `🕒`, `📦`, `🤖`, `⚡`) berisiko terpotong di batas kanan terminal (`🛡️ of` alih-alih `🛡️ off`) akibat ketidakakuratan panjang karakter UTF-8 vs kolom visual terminal.
+- **Decision**: 
+  1. Memisahkan elemen statusline pada mode lebar (`COLS >= 120`) di [`antigravity-cli/statusline.sh`](../antigravity-cli/statusline.sh) menjadi `LEFT_SIDE` (state, mode badge, title, model, git) dan `RIGHT_SIDE` (5h quota & reset clock, context usage, counts, sandbox).
+  2. Menambahkan helper `calc_pad` berbasis `python3` (`unicodedata.east_asian_width` + pengecekan range Unicode emoji `0x1F000-0x1FAFF`, `0x2300-0x27BF`, `0x2B00-0x2BFF` serta pengabaian variation selector `\ufe0f`) dengan margin proteksi 1 kolom (`cols - lw - rw - 1`).
+  3. Menyeragamkan separator sisi kiri menjadi `|` dan menambahkan jeda baris bawah (`\n\n`).
+- **Consequences**: Bagian kuota dan context menempel rapi rata kanan pada terminal lebar tanpa terpotong di tepi layar, dengan konsekuensi tambahan ketergantungan ringan ke `python3` saat `COLS >= 120` (dengan fallback padding `2` jika gagal).
+
+---
+
+## ADR-024: Dukungan Effort Level `XHigh` (`-XH`) pada Model Shortener Statusline
+
+- **Status**: Accepted
+- **Date**: 2026-11-26
+- **Source**: Developer request
+- **Context**: Model baru dengan level effort ekstra tinggi seperti `"Gemini 4 Hydrogen (XHigh)"` tidak tercakup oleh pola regex effort sebelumnya (`Low`, `Medium`, `High`, `None`, `Thinking`), sehingga statusline hanya menampilkan singkatan dasar `G4H` tanpa indikator effort `-XH`.
+- **Decision**: 
+  1. Menambahkan cabang regex case-insensitive `\([Xx]-?[Hh][Ii][Gg][Hh]\)` pada [`antigravity-cli/statusline.sh`](../antigravity-cli/statusline.sh) untuk memetakan effort ke `-XH`.
+  2. Memperbarui pola pembersihan `sed -E` pada `base` untuk ikut menghapus `(XHigh)` / `(X-High)`.
+- **Consequences**: Model dengan effort `XHigh` kini dirender konsisten (contoh: `Gemini 4 Hydrogen (XHigh)` $\rightarrow$ `G4H-XH`, `Gemini 3.8 Flash (XHigh)` $\rightarrow$ `G3.8F-XH`).

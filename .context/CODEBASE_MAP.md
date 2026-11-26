@@ -16,9 +16,9 @@
 - **Responsibility**: Pengaturan khusus terminal CLI, pemantau statusline tmux, dan updater judul jendela.
 - **Entry / Key Files**:
   - [`antigravity-cli/settings.json`](../antigravity-cli/settings.json) — Whitelist perizinan tool/command (`permissions.allow`), trusted workspaces, model AI, dan path command runner.
-  - [`antigravity-cli/statusline.sh`](../antigravity-cli/statusline.sh) — Script statusline responsif (single line/multi-line); memonitor status state & badge agent mode (`[accept]`/`[bypass]`/`[auto]`), model name shortener (`G3.8F-L`, `G4C-L`, `Sonet 4.6`, `GPT 120B`), git dynamic state indicator (`✓`, `*`, `⇡`, `⇣`, `⇅` dengan color coding clean/dirty), context usage text minimalis (`ctx: <PCT>%`), persentase 5-hour quota & waktu reset lokal (`🕒HH:MM`), task/subagent count, self-healing symlink, dan notifikasi audio prompt.
+  - [`antigravity-cli/statusline.sh`](../antigravity-cli/statusline.sh) — Script statusline responsif (`COLS >= 120` split rata kiri-kanan dengan kalkulasi lebar visual emoji via `python3`, `80-119` 2-baris, `< 80` ringkas); memonitor status state & badge agent mode (`[accept]`/`[bypass]`/`[auto]`), model name shortener (`G3.8F-L`, `G4C-L`, `G4H-XH`, `Sonet 4.6`, `GPT 120B`), git dynamic state indicator (`✓`, `*`, `⇡`, `⇣`, `⇅` dengan color coding clean/dirty), context usage text minimalis (`ctx: <PCT>%`), persentase 5-hour quota & waktu reset lokal (`🕒 HH:MM`), task/subagent count, self-healing symlink, dan notifikasi audio prompt.
   - [`antigravity-cli/title.sh`](../antigravity-cli/title.sh) — Script formatting judul jendela terminal / tmux pane berbasis agent state dan nama workspace.
-- **Dependencies**: `jq`, `afplay` (macOS), `osascript`, `bc`, `sqlite3`, `tmux`.
+- **Dependencies**: `jq`, `python3`, `afplay` (macOS), `osascript`, `bc`, `sqlite3`, `tmux`.
 - **Consumers**: Developer terminal environment.
 
 ---
@@ -76,7 +76,7 @@
   - [`skills/ka-git-commit/SKILL.md`](../skills/ka-git-commit/SKILL.md) — Runbook pembuatan pesan Conventional Commit dengan prioritas atomic commit per-file (1 per 1), auto-commit 1 file, dan direct trigger mode (Mode A vs Mode B).
   - [`skills/ka-pr/SKILL.md`](../skills/ka-pr/SKILL.md) — Runbook pembuatan Pull Request otomatis ke Bitbucket Server On-Premise berbasis Git remote aktif tanpa hardcoding.
   - [`skills/ka-review/SKILL.md`](../skills/ka-review/SKILL.md) — Runbook review kode dan PR quality audit mendalam untuk Java (Quarkus/Spring Boot/Kafka) dan Go.
-  - [`skills/ka-del-conversation/`](../skills/ka-del-conversation) — Utilitas CLI (`clean-conversations`) dan script Python untuk inspeksi serta pembersihan database percakapan lama Antigravity/IDE/CLI.
+  - [`skills/ka-del-conversation/SKILL.md`](../skills/ka-del-conversation/SKILL.md) — Utilitas CLI ([`clean-conversations.sh`](../skills/ka-del-conversation/clean-conversations.sh)) dan script Python untuk inspeksi serta pembersihan database percakapan lama Antigravity/IDE/CLI.
   - [`skills/ka-context/SKILL.md`](../skills/ka-context/SKILL.md) — Bootstrap project memory dan arsitektur repository.
 - **Dependencies**: Git, Python 3, `sqlite3`, `curl`.
 - **Consumers**: User prompt, slash commands (`/ka-git-commit`, `/ka-pr`, `/ka-review`, `/ka-del-conversation`, `/ka-context`).

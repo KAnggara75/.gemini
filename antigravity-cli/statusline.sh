@@ -298,14 +298,15 @@ M=""
 if [ -n "$MODEL" ]; then
   # Format singkatan model
   eff=""
-  if [[ "$MODEL" =~ \([Ll]ow\) ]]; then eff="-L"
-  elif [[ "$MODEL" =~ \([Mm]edium\) ]]; then eff="-M"
-  elif [[ "$MODEL" =~ \([Hh]igh\) ]]; then eff="-H"
-  elif [[ "$MODEL" =~ \([Nn]one\) ]]; then eff="-N"
-  elif [[ "$MODEL" =~ \([Tt]hinking\) ]]; then eff=""
+  if [[ "$MODEL" =~ \([Xx]-?[Hh][Ii][Gg][Hh]\) ]]; then eff="-XH"
+  elif [[ "$MODEL" =~ \([Ll][Oo][Ww]\) ]]; then eff="-L"
+  elif [[ "$MODEL" =~ \([Mm][Ee][Dd][Ii][Uu][Mm]\) ]]; then eff="-M"
+  elif [[ "$MODEL" =~ \([Hh][Ii][Gg][Hh]\) ]]; then eff="-H"
+  elif [[ "$MODEL" =~ \([Nn][Oo][Nn][Ee]\) ]]; then eff="-N"
+  elif [[ "$MODEL" =~ \([Tt][Hh][Ii][Nn][Kk][Ii][Nn][Gg]\) ]]; then eff=""
   fi
 
-  base=$(echo "$MODEL" | sed -E "s/[[:space:]]*\((Low|Medium|High|None|Thinking)\)//I")
+  base=$(echo "$MODEL" | sed -E "s/[[:space:]]*\((X-?High|Low|Medium|High|None|Thinking)\)//I")
   SHORT_MODEL=""
 
   # Gemini 4 codename: Gemini 4 Carbon/Argon/Hydrogen/...
