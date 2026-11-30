@@ -38,6 +38,9 @@ Skill tersimpan di `skills/` dan disinkronkan ke `~/.agents/skills/`, `~/.gemini
 
 ## 3. Project & Dotfile Rules
 
+- **Workspace Boundary & Transparency**:
+  - **DILARANG KERAS** melakukan modifikasi, penambahan, atau penghapusan file/konfigurasi secara diam-diam tanpa sepengetahuan user.
+  - **Wajib Meminta Review & Persetujuan**: Jika ada kebutuhan untuk mengubah, membuat, atau menyentuh file di luar direktori workspace/project aktif saat ini (misal: di `$HOME`, `~/.config/`, root `/`, dotfiles sistem lain, atau repositori lain), jelaskan alasan dan dampak perubahannya secara transparan, lalu minta konfirmasi/review eksplisit dari user terlebih dahulu sebelum mengeksekusi.
 - **Source of Truth**: File di dalam repositori ini adalah *single source of truth*. Selalu jalankan `./install.sh` untuk menyinkronkan konfigurasi ke `~/.gemini/` dan `~/.agents/`.
 - **Sensitive Configurations**:
   - `antigravity-cli/settings.json` dilacak di git publik dan diproteksi oleh *self-healing symlink* di `statusline.sh`.

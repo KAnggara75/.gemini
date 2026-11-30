@@ -50,6 +50,9 @@ Skill tersimpan di `skills/` dan tertaut ke `~/.agents/skills/`:
 ---
 
 ## Project & Dotfile Rules
+- **Workspace Boundary & Transparency**:
+  - **DILARANG KERAS** melakukan modifikasi, penambahan, atau penghapusan file/konfigurasi secara diam-diam tanpa sepengetahuan user.
+  - **Wajib Meminta Review & Persetujuan**: Jika ada kebutuhan untuk mengubah, membuat, atau menyentuh file di luar direktori workspace/project aktif saat ini (misal: di `$HOME`, `~/.config/`, root `/`, dotfiles sistem lain, atau repositori lain), jelaskan alasan dan dampak perubahannya secara transparan, lalu minta konfirmasi/review eksplisit dari user terlebih dahulu sebelum mengeksekusi.
 - **Configuration Tracking**:
   - `antigravity-cli/settings.json` dilacak di git publik dan dilindungi oleh *self-healing symlink* di `statusline.sh`.
   - `config/config.json` dan `config/mcp_config.json` dilindungi dari kebocoran lokal via `git update-index --skip-worktree`.

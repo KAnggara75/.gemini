@@ -313,3 +313,17 @@ Dokumen ini mencatat keputusan-keputusan arsitektur penting yang diambil dalam p
   1. Menambahkan cabang regex case-insensitive `\([Xx]-?[Hh][Ii][Gg][Hh]\)` pada [`antigravity-cli/statusline.sh`](../antigravity-cli/statusline.sh) untuk memetakan effort ke `-XH`.
   2. Memperbarui pola pembersihan `sed -E` pada `base` untuk ikut menghapus `(XHigh)` / `(X-High)`.
 - **Consequences**: Model dengan effort `XHigh` kini dirender konsisten (contoh: `Gemini 4 Hydrogen (XHigh)` $\rightarrow$ `G4H-XH`, `Gemini 3.8 Flash (XHigh)` $\rightarrow$ `G3.8F-XH`).
+
+
+---
+
+## ADR-025: Penegasan Batasan Workspace dan Transparansi Perubahan File
+
+- **Status**: Accepted
+- **Date**: 2026-11-30
+- **Source**: Developer instruction
+- **Context**: Terdapat kebutuhan keamanan operasional agar agent AI tidak melakukan perubahan, penambahan, atau penghapusan file konfigurasi secara diam-diam (*silent modification*) tanpa sepengetahuan developer, khususnya file di luar direktori project/workspace aktif (seperti di `$HOME`, `~/.config/`, dotfiles sistem lain, atau repositori terpisah).
+- **Decision**: 
+  1. Menambahkan aturan eksplisit **Workspace Boundary & Transparency** pada [`AGENTS.md`](../AGENTS.md) dan [`GEMINI.md`](../GEMINI.md).
+  2. Mewajibkan agent memberikan penjelasan dampak dan alasan yang transparan serta meminta konfirmasi/review eksplisit sebelum menyentuh atau memodifikasi file di luar workspace saat ini.
+- **Consequences**: Seluruh interaksi agent menjadi transparan, mencegah modifikasi file sistem yang tidak diinginkan di luar batas proyek, dan memastikan developer memegang kontrol penuh atas perubahan file.

@@ -47,5 +47,6 @@ Repository `.gemini` adalah repositori manajemen konfigurasi (*dotfiles* dan *cu
 - **OS**: macOS (Apple Silicon / Darwin arm64).
 - **Shell**: Bash / Zsh dengan ketersediaan tools: `jq`, `sqlite3`, `afplay`, `osascript`, `python3`, `git`.
 - **Security & Privacy**:
+  - **Workspace Boundary**: Agent dilarang memodifikasi file di luar workspace aktif secara diam-diam dan wajib meminta konfirmasi/review eksplisit dari pengguna sebelum menyentuh file di luar proyek.
   - Token OAuth lokal (`antigravity-oauth-token`, `oauth_creds.json`, `google_accounts.json`) diabaikan oleh `.gitignore`.
   - File konfigurasi lokal dengan host atau kredensial internal (`config.json`, `mcp_config.json`) dilindungi dengan `git update-index --skip-worktree`.
