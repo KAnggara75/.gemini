@@ -4,6 +4,7 @@ history/
 config/sidecars/
 config/plugins/
 config/skills/
+config/node_modules/
 config/projects
 mcp.log
 history.jsonl
