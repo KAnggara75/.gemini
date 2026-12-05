@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: ["main"]
   schedule:
-    - cron: '22 11 * * 1'
+    - cron: '0 0 * * 1' # 07:00 WIB Monday (UTC+7)
 
 jobs:
   analyze:
