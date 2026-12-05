@@ -2,20 +2,23 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Only the latest state of the `main` branch is actively maintained.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Branch | Supported |
+| :--- | :--- |
+| `main` | :white_check_mark: |
 
-## Reporting a Vulnerability
+## Secret & Credential Protection
 
-Use this section to tell people how to report a vulnerability.
+This repository stores personal CLI/agent configurations and takes the following precautions to prevent credential leaks:
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- **Git Ignore & Skip-Worktree**: Local credentials, conversation histories, and runtime caches are excluded in `.gitignore`. Sensitive config files (`config/config.json`, `config/mcp_config.json`) are protected locally via `git update-index --skip-worktree`.
+- **Automated Secret Scanning**: Every `push` and `pull_request` to `main` is scanned by Gitleaks (`.github/workflows/secret-scan.yml`), alongside GitHub Secret Scanning and Push Protection.
+
+## Reporting a Vulnerability or Exposed Secret
+
+If you discover a security issue or an accidentally exposed credential in this repository:
+
+1. **Do not** open a public GitHub Issue.
+2. Report it privately via [GitHub Security Advisories](https://github.com/KAnggara75/.gemini/security/advisories/new).
+3. Include the affected file/commit and steps to reproduce or remediate.
