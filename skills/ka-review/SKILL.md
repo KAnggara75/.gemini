@@ -43,7 +43,10 @@ Parse `$ARGUMENTS` for **one or more targets** (separated by spaces or newlines)
 ### A. URL Parsing Rules
 
 #### 1. Bitbucket Server / Data Center
-- **Pattern**: `https://<HOST>/projects/<PROJECT>/repos/<REPO>/pull-requests/<PR_ID>[/overview|/diff|/commits]`
+- **PR Pattern**: `https://<HOST>/projects/<PROJECT>/repos/<REPO>/pull-requests/<PR_ID>[/overview|/diff|/commits]`
+- **Repo Browse Pattern**: `https://<HOST>/projects/<PROJECT>/repos/<REPO>/browse[...]`
+  - Locate local repository matching `<REPO>` (check `git remote -v` in current dir or sibling/workspace dirs `../<REPO>`).
+  - Review the active branch against its target (`git fetch origin development --depth=50 2>/dev/null || true`, then `git log --oneline origin/development..HEAD` and `git diff origin/development...HEAD`), or uncommitted changes if on `development`/`main`.
 - **Option 1 — Local Git Fetch (Preferred when `<REPO>` exists locally, no token needed)**:
   1. Locate local repository matching `<REPO>` (check `git remote -v` in current dir or sibling/workspace dirs `../<REPO>`).
   2. Fetch PR source ref and inspect commits/diff against `<TARGET_BRANCH>` (`development`, `develop`, `uat`, or `main`):
@@ -171,10 +174,9 @@ Diffs alone are often insufficient, but avoid blowing up context on large files:
 
 ## Step 4: Output Format
 
-No greetings, no flattery ("Great job", "Nice work"), no filler.
+No greetings, no flattery ("Great job", "Nice work"), no filler. Write the review report and PR comments in **Bahasa Indonesia** (technical terms and code identifiers may remain in English).
 
-- **Clean Pass**: If no issues are found, output a concise summary (`Verdict: ✅ APPROVED — No blocking issues found.`) followed by any residual risks or untested edge cases in 1–2 bullets.
-- **Findings Present**: Group findings by severity (and by `<REPO>#<PR_ID>` when reviewing multiple PRs):
+Always deliver the structured `# 📋 Code Review Report` (including **Executive Summary** and **Verdict**) even when the PR is already `MERGED` or when no blocking issues are found:
 
 ```markdown
 # 📋 Code Review Report
@@ -211,3 +213,27 @@ No greetings, no flattery ("Great job", "Nice work"), no filler.
 ## 4. Verification Recommendations
 - Specific unit tests, edge cases, race checks (`go test -race`), or migration/load tests to run.
 ```
+
+---
+
+## Step 5: Post-Review Action (Mandatory When Findings or Notes Exist)
+
+- If **any** finding (`BLOCKER`, `MAJOR`, `NIT`) or residual risk/suggestion is reported on a PR, you **MUST** call `ask_question` (or ask directly at the end of your response) to confirm whether the user wants to post the review comments to the PR.
+- **Only** post comments after explicit user confirmation. Always include the file path, line number, and suggested code fix inside `text`, and attach the comment inline via `anchor` (ensure `line` matches the exact line number in the PR diff, otherwise Bitbucket drops `anchor` to `null`):
+  ```bash
+  curl -s -X POST -H "Authorization: Bearer $BITBUCKET_TOKEN" -H "Content-Type: application/json" \
+    -d '{
+      "text": "<REVIEW_COMMENT>",
+      "severity": "NORMAL",
+      "anchor": {
+        "diffType": "EFFECTIVE",
+        "line": <LINE_NUMBER>,
+        "lineType": "ADDED",
+        "fileType": "TO",
+        "path": "<FILE_PATH>"
+      }
+    }' \
+    "https://<HOST>/rest/api/1.0/projects/<PROJECT>/repos/<REPO>/pull-requests/<PR_ID>/comments"
+  ```
+  - `lineType`: `"ADDED"` (new line), `"REMOVED"` (deleted line), or `"CONTEXT"` (unchanged line).
+  - `fileType`: `"TO"` (PR source branch) or `"FROM"` (target branch).

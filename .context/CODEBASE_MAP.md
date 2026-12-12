@@ -75,7 +75,7 @@
 - **Sub-Modul**:
   - [`skills/ka-git-commit/SKILL.md`](../skills/ka-git-commit/SKILL.md) — Runbook pembuatan pesan Conventional Commit dengan prioritas atomic commit per-file (1 per 1), auto-commit 1 file, dan direct trigger mode (Mode A vs Mode B).
   - [`skills/ka-pr/SKILL.md`](../skills/ka-pr/SKILL.md) — Runbook pembuatan Pull Request otomatis ke Bitbucket Server On-Premise berbasis Git remote aktif tanpa hardcoding.
-  - [`skills/ka-review/SKILL.md`](../skills/ka-review/SKILL.md) — Runbook review kode dan PR quality audit mendalam untuk Java (Quarkus/Spring Boot/Kafka) dan Go.
+  - [`skills/ka-review/SKILL.md`](../skills/ka-review/SKILL.md) — Runbook review kode & PR quality gatekeeper (`v2.0.0`) untuk Java (Quarkus/Spring Boot/Kafka/REST Client), Go, dan cross-service PRs (Bitbucket, GitLab, GitHub) dengan safety boundary, token-aware context, dan output terstruktur.
   - [`skills/ka-del-conversation/SKILL.md`](../skills/ka-del-conversation/SKILL.md) — Utilitas CLI ([`clean-conversations.sh`](../skills/ka-del-conversation/clean-conversations.sh)) dan script Python untuk inspeksi serta pembersihan database percakapan lama Antigravity/IDE/CLI.
   - [`skills/ka-context/SKILL.md`](../skills/ka-context/SKILL.md) — Bootstrap project memory dan arsitektur repository.
 - **Dependencies**: Git, Python 3, `sqlite3`, `curl`.

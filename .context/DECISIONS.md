@@ -327,3 +327,14 @@ Dokumen ini mencatat keputusan-keputusan arsitektur penting yang diambil dalam p
   1. Menambahkan aturan eksplisit **Workspace Boundary & Transparency** pada [`AGENTS.md`](../AGENTS.md) dan [`GEMINI.md`](../GEMINI.md).
   2. Mewajibkan agent memberikan penjelasan dampak dan alasan yang transparan serta meminta konfirmasi/review eksplisit sebelum menyentuh atau memodifikasi file di luar workspace saat ini.
 - **Consequences**: Seluruh interaksi agent menjadi transparan, mencegah modifikasi file sistem yang tidak diinginkan di luar batas proyek, dan memastikan developer memegang kontrol penuh atas perubahan file.
+
+---
+
+## ADR-026: Penggabungan `ifg-review` ke dalam `ka-review` (`v2.0.0`)
+
+- **Status**: Accepted
+- **Date**: 2026-12-13
+- **Source**: Developer request & Codebase evidence ([`skills/ka-review/SKILL.md`](../skills/ka-review/SKILL.md))
+- **Context**: Terdapat kebutuhan untuk menyatukan pendekatan review pragmatis multi-target/multi-platform (`ifg-review`) dengan audit mendalam khusus Java (Quarkus/Spring Boot/Kafka/REST Client) dan Go (`ka-review`) tanpa memelihara dua skill terpisah.
+- **Decision**: Menggabungkan fitur *safety boundary* (untrusted data & verification rules), multi-target URL parsing (Bitbucket local fetch + REST API fallback, GitLab, GitHub), `[CROSS-PR INTEGRATION]`, dan token-aware context gathering ke dalam [`skills/ka-review/SKILL.md`](../skills/ka-review/SKILL.md) (`v2.0.0`).
+- **Consequences**: `ka-review` menjadi satu-satunya skill review kode yang terstandarisasi dan terlacak di repositori, dengan cakupan lintas platform serta tetap menjaga kedalaman audit teknis Java & Go.
