@@ -219,7 +219,7 @@ Always deliver the structured `# 📋 Code Review Report` (including **Executive
 ## Step 5: Post-Review Action (Mandatory When Findings or Notes Exist)
 
 - If **any** finding (`BLOCKER`, `MAJOR`, `NIT`) or residual risk/suggestion is reported on a PR, you **MUST** call `ask_question` (or ask directly at the end of your response) to confirm whether the user wants to post the review comments to the PR.
-- **Only** post comments after explicit user confirmation. Always include the file path, line number, and suggested code fix inside `text`, and attach the comment inline via `anchor` (verify the exact `destination` line number from `GET .../pull-requests/<PR_ID>/diff/<FILE_PATH>` instead of guessing, otherwise Bitbucket drops `anchor` to `null`):
+- **Only** post comments after explicit user confirmation. Always include the file path, line number, and suggested code fix inside `text`, and attach the comment inline via `anchor`. **Never** take line numbers from a local working-tree file — always resolve the exact `destination` (or `source` for removed lines) line number from `GET .../pull-requests/<PR_ID>/diff/<FILE_PATH>`, otherwise Bitbucket drops `anchor` to `null`:
   ```bash
   curl -s -X POST -H "Authorization: Bearer $BITBUCKET_TOKEN" -H "Content-Type: application/json" \
     -d '{
