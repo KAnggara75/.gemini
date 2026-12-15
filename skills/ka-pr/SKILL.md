@@ -40,6 +40,9 @@ Standardized runbook for creating Pull Requests (PR) to an **on-premise Bitbucke
 ### 4. Mandatory User Interaction
 - Target branch (`development` or `uat`) and reviewers **MUST be confirmed with the user** before sending the HTTP `POST` request.
 
+### 5. Always Verify Existing PR State
+- Before assuming a PR already exists for the current source and target branch, check its state via Bitbucket REST API (`state=OPEN`). If a previous PR is already `MERGED` or `DECLINED`, always create a new PR.
+
 ---
 
 ## Step-by-Step Workflow
