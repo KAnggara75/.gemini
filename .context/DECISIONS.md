@@ -338,3 +338,14 @@ Dokumen ini mencatat keputusan-keputusan arsitektur penting yang diambil dalam p
 - **Context**: Terdapat kebutuhan untuk menyatukan pendekatan review pragmatis multi-target/multi-platform (`ifg-review`) dengan audit mendalam khusus Java (Quarkus/Spring Boot/Kafka/REST Client) dan Go (`ka-review`) tanpa memelihara dua skill terpisah.
 - **Decision**: Menggabungkan fitur *safety boundary* (untrusted data & verification rules), multi-target URL parsing (Bitbucket local fetch + REST API fallback, GitLab, GitHub), `[CROSS-PR INTEGRATION]`, dan token-aware context gathering ke dalam [`skills/ka-review/SKILL.md`](../skills/ka-review/SKILL.md) (`v2.0.0`).
 - **Consequences**: `ka-review` menjadi satu-satunya skill review kode yang terstandarisasi dan terlacak di repositori, dengan cakupan lintas platform serta tetap menjaga kedalaman audit teknis Java & Go.
+
+---
+
+## ADR-027: Kewajiban Penggunaan Tool `ask_question` untuk Konfirmasi Interaktif
+
+- **Status**: Accepted
+- **Date**: 2026-12-16
+- **Source**: Developer request & Workspace guidelines ([`AGENTS.md`](../AGENTS.md), [`GEMINI.md`](../GEMINI.md))
+- **Context**: Agent sebelumnya hanya menuliskan opsi `(Yes / No / write in)` sebagai teks biasa saat meminta konfirmasi, sehingga UI radio button tidak muncul bagi user.
+- **Decision**: Menambahkan *Interactive Confirmation Rule* pada [`AGENTS.md`](../AGENTS.md) dan [`GEMINI.md`](../GEMINI.md) yang mewajibkan agent memanggil tool `ask_question` dengan opsi jawaban jelas (misalnya `Yes` dan `No`) untuk setiap pertanyaan *yes/no* atau konfirmasi pilihan.
+- **Consequences**: User selalu mendapatkan UI pilihan interaktif (radio button + opsi `Other` / *write in*) untuk setiap konfirmasi dari agent.
