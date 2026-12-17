@@ -349,3 +349,14 @@ Dokumen ini mencatat keputusan-keputusan arsitektur penting yang diambil dalam p
 - **Context**: Agent sebelumnya hanya menuliskan opsi `(Yes / No / write in)` sebagai teks biasa saat meminta konfirmasi, sehingga UI radio button tidak muncul bagi user.
 - **Decision**: Menambahkan *Interactive Confirmation Rule* pada [`AGENTS.md`](../AGENTS.md) dan [`GEMINI.md`](../GEMINI.md) yang mewajibkan agent memanggil tool `ask_question` dengan opsi jawaban jelas (misalnya `Yes` dan `No`) untuk setiap pertanyaan *yes/no* atau konfirmasi pilihan.
 - **Consequences**: User selalu mendapatkan UI pilihan interaktif (radio button + opsi `Other` / *write in*) untuk setiap konfirmasi dari agent.
+
+---
+
+## ADR-028: Penambahan Mapping State `reviewing` dan `authenticating` pada Statusline & Title CLI
+
+- **Status**: Accepted
+- **Date**: 2026-12-17
+- **Source**: Empirical CLI log inspection (`/tmp/statusline_states.log`) & Codebase evidence ([`antigravity-cli/statusline.sh`](../antigravity-cli/statusline.sh), [`antigravity-cli/title.sh`](../antigravity-cli/title.sh))
+- **Context**: Pengujian langsung terhadap JSON `agent_state` yang dikirim oleh Antigravity CLI mengonfirmasi adanya state `reviewing` dan `authenticating` yang sebelumnya jatuh ke fallback `*`.
+- **Decision**: Menambahkan mapping eksplisit untuk `reviewing` (`🔍 REVIEWING` / `🔍`) dan `authenticating` (`🔐 AUTH` / `🔐`) pada [`antigravity-cli/statusline.sh`](../antigravity-cli/statusline.sh) dan [`antigravity-cli/title.sh`](../antigravity-cli/title.sh).
+- **Consequences**: Indikator status terminal dan tmux pane menjadi lebih informatif dan akurat saat sesi sedang dalam tahap autentikasi maupun review.

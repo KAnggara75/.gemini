@@ -52,6 +52,8 @@ case "$STATE" in
   thinking)     EMOJI="🤔 " ;;
   working)      EMOJI="🏃 " ;;
   tool_use)     EMOJI="⚙️ " ;;
+  reviewing)    EMOJI="🔍 " ;;
+  authenticating) EMOJI="🔐 " ;;
   *)            EMOJI="🤖 " ;;
 esac
 

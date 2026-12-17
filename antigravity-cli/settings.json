@@ -160,8 +160,12 @@
     "command": "~/.gemini/antigravity-cli/title.sh",
     "enabled": true
   },
-  "toolPermission": "always-proceed",
-  "trustedWorkspaces": [],
+  "trustedWorkspaces": [
+    "/Users/i/work/local/vivo",
+    "/Users/i/work/office",
+    "/Users/i/work/ifg/ifpo/pms",
+    "/Users/i/work/ka/KAnggara75/.gemini"
+  ],
   "useG1Credits": true,
   "verbosity": "low"
 }

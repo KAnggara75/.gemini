@@ -183,6 +183,8 @@ case "$STATE" in
   working)  S="${FG_BRIGHT_CYAN}${B}⚙ WORKING${R}${MODE_BADGE}" ;;
   tool_use) S="${FG_BRIGHT_MAGENTA}${B}🔧 TOOL${R}${MODE_BADGE}" ;;
   error)    S="${FG_BRIGHT_RED}${B}✖ ERROR${R}${MODE_BADGE}" ;;
+  reviewing) S="${FG_BRIGHT_BLUE}${B}🔍 REVIEWING${R}${MODE_BADGE}" ;;
+  authenticating) S="${FG_BRIGHT_YELLOW}${B}🔐 AUTH${R}${MODE_BADGE}" ;;
   *)        S="${FG_WHITE}${B}⏳ $(echo "$STATE" | tr '[:lower:]' '[:upper:]')${R}${MODE_BADGE}" ;;
 esac
 
