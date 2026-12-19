@@ -315,6 +315,10 @@ if [ -n "$MODEL" ]; then
   if [[ "$base" =~ ^Gemini[[:space:]]+4[[:space:]]+(Carbon|Argon|Hydrogen|Neon|Xenon|Krypton)([[:space:]].*)?$ ]]; then
     codename="${BASH_REMATCH[1]}"
     SHORT_MODEL="G4${codename:0:1}${eff}"
+  # Gemini codename (without version): Gemini Helium -> Helium-L/M/H/XH
+  elif [[ "$base" =~ ^Gemini[[:space:]]+(Helium|Carbon|Argon|Hydrogen|Neon|Xenon|Krypton)([[:space:]].*)?$ ]]; then
+    codename="${BASH_REMATCH[1]}"
+    SHORT_MODEL="${codename}${eff}"
   # Gemini pattern: Gemini X.Y Flash/Pro/Lite
   elif [[ "$base" =~ ^Gemini[[:space:]]+([0-9\.]+)[[:space:]]*(Flash|Pro|Lite)? ]]; then
     ver="${BASH_REMATCH[1]}"
