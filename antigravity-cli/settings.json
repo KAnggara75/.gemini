@@ -2,7 +2,7 @@
   "agentMode": "accept-edits",
   "allowNonWorkspaceAccess": true,
   "artifactReviewPolicy": "always-proceed",
-  "model": "Gemini 4 Hydrogen (Low)",
+  "model": "Gemini Helium (Low)",
   "notifications": true,
   "permissions": {
     "allow": [

@@ -24,7 +24,7 @@ Baseline memory proyek, arsitektur, dan keputusan teknis tersimpan rapi di dalam
 - Gunakan `rtk proxy <cmd>` untuk eksekusi perintah mentah tanpa filter jika diperlukan.
 
 ### Context7 MCP
-- Gunakan Context7 MCP (`resolve-library-id`, `query-docs`) saat membutuhkan dokumentasi terkini untuk pustaka, framework, API, atau cloud service.
+- **Wajib gunakan Context7 MCP** (`resolve-library-id` → `query-docs`) terlebih dahulu saat mencari dokumentasi, sintaks API, konfigurasi, migrasi versi, debugging spesifik library, framework, SDK, CLI tool, atau cloud service — jangan menebak dari ingatan atau langsung mengandalkan web search jika tersedia di Context7.
 
 ### Workspace Skills Catalog
 Skill tersimpan di `skills/` dan disinkronkan ke `~/.agents/skills/`, `~/.gemini/antigravity-cli/skills/`, dan `~/.gemini/config/skills/`:

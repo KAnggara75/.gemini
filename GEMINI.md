@@ -22,7 +22,7 @@ which rtk             # Verifikasi binary RTK aktif
 ---
 
 ## Context7 MCP
-Gunakan Context7 MCP saat membutuhkan dokumentasi terkini untuk library, framework, SDK, API, CLI tool, atau cloud service.
+**Wajib gunakan Context7 MCP** (`resolve-library-id` → `query-docs`) terlebih dahulu saat mencari dokumentasi, sintaks API, konfigurasi, migrasi versi, debugging spesifik library, framework, SDK, CLI tool, atau cloud service — jangan menebak dari ingatan atau langsung mengandalkan web search jika tersedia di Context7.
 
 ### Scope
 - **Gunakan untuk**: API syntax, konfigurasi, migrasi versi, debugging spesifik library, setup/instalasi.
